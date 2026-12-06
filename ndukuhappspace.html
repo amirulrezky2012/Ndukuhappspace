@@ -23,7 +23,7 @@ main { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; }
 #mImg { width: 130px; height: 130px; object-fit: cover; border-radius: 24px; border: 3px solid #e8f5ec; margin: 8px auto 14px; display: block; }
 #mName { color: #167a41; font-size: 22px; font-weight: bold; margin-bottom: 10px; }
 #mDesc { color: #898989; line-height: 1.5; margin-bottom: 22px; font-size: 10px; font-weight: bold;}
-#mInfo { color: #000000; margin-bottom: 13px; font-size: 15px;}
+#mInfo { color: #000000; margin-bottom: 13px; font-size: 15px;font-weight: bold;}
 #mDownload { display: inline-block; background: #1f9d55; color: #fff; text-decoration: none; font-weight: bold; padding: 13px 38px; border-radius: 30px; font-size: 16px; }
 </style>
 </head>
@@ -46,31 +46,48 @@ main { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; }
 <h2 id="mName"></h2>
 <p id="mInfo"></p>
 <p id="mDesc"></p>
-<p id="mVersion"></p>
 <a id="mDownload" href="#" download>Download</a>
 </div>
 </div>
 
-<script>
+  <script>
 var apps = [
   {
     name: "Arz Journal",
-    image: "assets/arzjournal.png",
+    image: "assets/image/arzjournal.png",
     file: "appsave/Arzjournal.apk",
-    desc: "Jurnal Trading Lengkap Dengan Fitur Statistik Portofilio, Saldo Demo, Grafik Perkembangan."},
+    version: "1.0",
+    updated: "16/10/2026",
+    desc: "Jurnal Trading Dan Investasi Untuk Pemula-Dilengkapi Beberapa Fitur"
+  },
+      
   {
-    name: "Focra Camera",
-    image: "assets/focracam.jpg",
-    file: "appsave/focra.apk",
-    version: "3.4",
-    updated: "18/10/2026",
-    desc: "Camera Android Lengkap: AI Auto, Mode Pro, Photobooth, Dan Editor",}
+    name: "Sketchware Pro",
+    image: "assets/image/sketchwarepro.jpg",
+    file: "appsave/sketchwareprov7.0.0.apk",
+    version: "7.0.0",
+    updated: "10/10/2025",
+    desc: "Alat Pembuat Aplikasi Android Gratis Dan Sumber Terbuka Berbasis Pemrograman Blom Visual"
+  },
+  {
+    name: "Ndukuh Marketing",
+    image: "assets/image/ndukuhmd.png",
+    file: "appsave/Ndukuh_Marketing.apk",
+    version: "4.30",
+    updated: "17/11/2026",
+    desc: "Download Untuk Membeli Templat Dan Produk Lainnya Dengan Membahas Bersama"
+  }
 ];
-  
+
 var grid = document.getElementById("grid");
 var empty = document.getElementById("empty");
 var search = document.getElementById("search");
 var overlay = document.getElementById("overlay");
+
+function setText(id, text) {
+  var el = document.getElementById(id);
+  if (el) { el.textContent = text; }
+}
 
 function render(list) {
   grid.innerHTML = "";
@@ -92,9 +109,9 @@ function render(list) {
 
 function openModal(app) {
   document.getElementById("mImg").src = app.image;
-  document.getElementById("mName").textContent = app.name;
-  document.getElememtById("mInfo").textContent = "versi" + app.version + "|Diperbarui" + app.updated;
-  document.getElementById("mDesc").textContent = app.desc;
+  setText("mName", app.name);
+  setText("mInfo", "Versi " + app.version + " | Diperbarui " + app.updated);
+  setText("mDesc", app.desc);
   var dl = document.getElementById("mDownload");
   dl.href = app.file;
   dl.setAttribute("download", app.file.split("/").pop());
@@ -106,11 +123,14 @@ function closeModal() {
 }
 
 document.getElementById("closeBtn").onclick = closeModal;
-overlay.onclick = function (e) { if (e.target === overlay) closeModal(); };
+overlay.onclick = function (e) { if (e.target === overlay) { closeModal(); } };
 
 search.oninput = function () {
   var q = search.value.trim().toLowerCase();
-  render(apps.filter(function (a) { return a.name.toLowerCase().indexOf(q) !== -1; }));
+  var hasil = apps.filter(function (a) {
+    return a.name.toLowerCase().slice(0, q.length) === q;
+  });
+  render(hasil);
 };
 
 render(apps);
