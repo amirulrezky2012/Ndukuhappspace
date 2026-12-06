@@ -24,7 +24,7 @@ main { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; }
 #mName { color: #167a41; font-size: 22px; font-weight: bold; margin-bottom: 10px; }
 #mDesc { color: #898989; line-height: 1.5; margin-bottom: 22px; font-size: 10px; font-weight: bold;}
 #mInfo { color: #000000; margin-bottom: 13px; font-size: 15px;font-weight: bold;}
-#mDownload { display: inline-block; background: #1f9d55; color: #fff; text-decoration: none; font-weight: bold; padding: 13px 38px; border-radius: 30px; font-size: 16px; }
+#mDownload { display: inline-block; background: #1f9d55; color: #fff; text-decoration: none; font-weight: bold; padding: 13px 38px; border-radius: 30px; font-size: 16px; transition: background 0.3s; }
 </style>
 </head>
 <body>
@@ -50,21 +50,24 @@ main { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; }
 </div>
 </div>
 
-  <script>
+<script>
 var apps = [
   {
     name: "Arz Journal",
     image: "assets/image/arzjournal.png",
     file: "appsave/Arzjournal.apk",
+    type: "file",
+    size: "15 MB",
     version: "1.0",
     updated: "16/10/2026",
     desc: "Jurnal Trading Dan Investasi Untuk Pemula-Dilengkapi Beberapa Fitur"
   },
-      
   {
     name: "Ndukuh Web Studio",
     image: "assets/image/ndukuhwebstudio.png",
     file: "appsave/Ndukuhwebstudio.apk",
+    type: "file",
+    size: "45 MB",
     version: "1.2.5",
     updated: "5/12/2026",
     desc: "Aplikasi penyedia layanan jasa pembuatan website berbayar wia wa"
@@ -73,9 +76,21 @@ var apps = [
     name: "Ndukuh Marketing",
     image: "assets/image/ndukuhmd.png",
     file: "appsave/Ndukuh_Marketing.apk",
+    type: "file",
+    size: "30 MB",
     version: "4.30",
     updated: "17/11/2026",
     desc: "Download Untuk Membeli Templat Dan Produk Lainnya Dengan Membahas Bersama"
+  },
+  {
+    name: "Sketchware Pro",
+    image: "assets/image/sketchwarepro.jpg",
+    file: "https://github.com/amirulrezky2012/Ndukuhappspace/releases/download/v7.0.0/sketchwareprov7.0.0.apk",
+    type: "url",
+    size: "100 MB",
+    version: "7.0.0",
+    updated: "6/12/2026",
+    desc: "Aplikasi modifikasi Sketchware dengan fitur premium, compiler terbaru, dan tanpa batasan."
   }
 ];
 
@@ -110,11 +125,32 @@ function render(list) {
 function openModal(app) {
   document.getElementById("mImg").src = app.image;
   setText("mName", app.name);
-  setText("mInfo", "Versi " + app.version + " | Diperbarui " + app.updated);
+  setText("mInfo", "Versi " + app.version + " | Ukuran: " + app.size + " | Diperbarui " + app.updated);
   setText("mDesc", app.desc);
+
   var dl = document.getElementById("mDownload");
   dl.href = app.file;
-  dl.setAttribute("download", app.file.split("/").pop());
+
+  // Reset atribut
+  dl.removeAttribute("download");
+  dl.removeAttribute("target");
+  dl.onclick = null;
+  dl.style.background = "#1f9d55";
+
+  // Deteksi file besar (>= 50 MB)
+  var sizeNum = parseFloat(app.size);
+  var isLarge = app.size.toUpperCase().includes("GB") || (app.size.toUpperCase().includes("MB") && sizeNum >= 50);
+
+  if (app.type === "url") {
+    dl.target = "_blank"; // Buka di tab baru untuk link eksternal
+    dl.textContent = isLarge ? "⚠️ Download via GitHub (Wi-Fi)" : "Download via Link Eksternal";
+    if (isLarge) dl.style.background = "#d97706"; // Warna oranye untuk peringatan
+  } else {
+    dl.setAttribute("download", app.file.split("/").pop());
+    dl.textContent = isLarge ? "⚠️ Download (Wi-Fi)" : "Download";
+    if (isLarge) dl.style.background = "#d97706";
+  }
+
   overlay.classList.add("open");
 }
 
