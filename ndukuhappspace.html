@@ -143,7 +143,7 @@ function openModal(app) {
 
   if (app.type === "url") {
     dl.target = "_blank"; // Buka di tab baru untuk link eksternal
-    dl.textContent = isLarge ? "Download" : "Download via Link Eksternal";
+    dl.textContent = isLarge ? "Download" : "Download";
     if (isLarge) dl.style.background = "#1f9d55"; // Warna oranye untuk peringatan
   } else {
     dl.setAttribute("download", app.file.split("/").pop());
