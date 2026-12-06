@@ -85,7 +85,7 @@ var apps = [
   {
     name: "Sketchware Pro",
     image: "assets/image/sketchwarepro.jpg",
-    file: "https://github.com/amirulrezky2012/Ndukuhappspace/releases/download/v7.0.0/sketchwareprov7.0.0.apk",
+    file: "https://github.com/amirulrezky2012/Ndukuhappspace/releases/download/Ndukuhappspace/sketchwareprov7.0.0.apk",
     type: "url",
     size: "124,23 MB",
     version: "7.0.0",
@@ -139,7 +139,7 @@ function openModal(app) {
 
   // Deteksi file besar (>= 50 MB)
   var sizeNum = parseFloat(app.size);
-  var isLarge = app.size.toUpperCase().includes("GB") || (app.size.toUpperCase().includes("MB") && sizeNum >= 50);
+  var isLarge = app.size.toUpperCase().includes("GB") || (app.size.toUpperCase().includes("MB") && sizeNum >= 500);
 
   if (app.type === "url") {
     dl.target = "_blank"; // Buka di tab baru untuk link eksternal
